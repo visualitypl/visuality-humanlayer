@@ -56,7 +56,7 @@ Then wait for the user's input.
 
    These agents will:
    - Find relevant source files, configs, and tests
-   - Identify the specific directories to focus on (e.g., if WUI is mentioned, they'll focus on humanlayer-wui/)
+   - Identify the specific directories to focus on (e.g., if models are mentioned, they'll focus on app/models/)
    - Trace data flow and key functions
    - Return detailed explanations with file:line references
 
@@ -225,11 +225,10 @@ After structure approval:
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] Migration applies cleanly: `make migrate`
-- [ ] Unit tests pass: `make test-component`
-- [ ] Type checking passes: `npm run typecheck`
-- [ ] Linting passes: `make lint`
-- [ ] Integration tests pass: `make test-integration`
+- [ ] Migration applies cleanly: `bin/rails db:migrate`
+- [ ] Unit tests pass: `bin/rails test` or `bundle exec rspec`
+- [ ] Linting passes: `bundle exec rubocop`
+- [ ] Integration tests pass: `bin/rails test:system` or `bundle exec rspec spec/system`
 
 #### Manual Verification:
 - [ ] Feature works as expected when tested via UI
@@ -322,7 +321,7 @@ After structure approval:
    - Research actual code patterns using parallel sub-tasks
    - Include specific file paths and line numbers
    - Write measurable success criteria with clear automated vs manual distinction
-   - automated steps should use `make` whenever possible - for example `make -C humanlayer-wui check` instead of `cd humanlayer-wui && bun run fmt`
+   - automated steps should use standard Rails commands - for example `bin/rails test` or `bundle exec rspec` for tests, `bundle exec rubocop` for linting
 
 4. **Be Practical**:
    - Focus on incremental, testable changes
@@ -363,10 +362,10 @@ After structure approval:
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] Database migration runs successfully: `make migrate`
-- [ ] All unit tests pass: `go test ./...`
-- [ ] No linting errors: `golangci-lint run`
-- [ ] API endpoint returns 200: `curl localhost:8080/api/new-endpoint`
+- [ ] Database migration runs successfully: `bin/rails db:migrate`
+- [ ] All unit tests pass: `bin/rails test` or `bundle exec rspec`
+- [ ] No linting errors: `bundle exec rubocop`
+- [ ] API endpoint returns 200: `curl localhost:3000/api/new-endpoint`
 
 #### Manual Verification:
 - [ ] New feature appears correctly in the UI
@@ -378,24 +377,25 @@ After structure approval:
 ## Common Patterns
 
 ### For Database Changes:
-- Start with schema/migration
-- Add store methods
-- Update business logic
-- Expose via API
-- Update clients
+- Start with migration (`bin/rails generate migration`)
+- Add model validations and associations
+- Update service objects or concerns if needed
+- Expose via controller endpoints
+- Update views or serializers
 
 ### For New Features:
 - Research existing patterns first
-- Start with data model
-- Build backend logic
-- Add API endpoints
-- Implement UI last
+- Start with data model (migration + model)
+- Build service objects or controller logic
+- Add routes and controller actions
+- Implement views/templates last
+- Add tests (minitest or rspec)
 
 ### For Refactoring:
 - Document current behavior
 - Plan incremental changes
 - Maintain backwards compatibility
-- Include migration strategy
+- Include data migration strategy if needed
 
 ## Sub-task Spawning Best Practices
 
@@ -409,9 +409,10 @@ When spawning research sub-tasks:
    - What information to extract
    - Expected output format
 4. **Be EXTREMELY specific about directories**:
-   - If the ticket mentions "WUI", specify `humanlayer-wui/` directory
-   - If it mentions "daemon", specify `hld/` directory
-   - Never use generic terms like "UI" when you mean "WUI"
+   - If the ticket mentions "models", specify `app/models/` directory
+   - If it mentions "controllers", specify `app/controllers/` directory
+   - If it mentions "services", specify `app/services/` directory
+   - If it mentions "tests", specify `test/` (minitest) or `spec/` (rspec) directory
    - Include the full path context in your prompts
 5. **Specify read-only tools** to use
 6. **Request specific file:line references** in responses
@@ -422,13 +423,13 @@ When spawning research sub-tasks:
    - Don't accept results that seem incorrect
 
 Example of spawning multiple tasks:
-```python
+```ruby
 # Spawn these tasks concurrently:
 tasks = [
-    Task("Research database schema", db_research_prompt),
-    Task("Find API patterns", api_research_prompt),
-    Task("Investigate UI components", ui_research_prompt),
-    Task("Check test patterns", test_research_prompt)
+  Task.new("Research database schema and migrations", db_research_prompt),
+  Task.new("Find controller and routing patterns", api_research_prompt),
+  Task.new("Investigate view templates and helpers", ui_research_prompt),
+  Task.new("Check test patterns (minitest/rspec)", test_research_prompt)
 ]
 ```
 
@@ -438,12 +439,12 @@ tasks = [
 User: /create_plan
 Assistant: I'll help you create a detailed implementation plan...
 
-User: We need to add parent-child tracking for Claude sub-tasks. See thoughts/allison/tickets/eng_1478.md
+User: We need to add user role management to our Rails app. See thoughts/allison/tickets/eng_1478.md
 Assistant: Let me read that ticket file completely first...
 
 [Reads file fully]
 
-Based on the ticket, I understand we need to track parent-child relationships for Claude sub-task events in the hld daemon. Before I start planning, I have some questions...
+Based on the ticket, I understand we need to implement role-based access control with User and Role models in our Rails application. Before I start planning, I have some questions...
 
 [Interactive process continues...]
 ```

@@ -24,7 +24,8 @@ When invoked:
    git diff HEAD~N..HEAD  # Where N covers implementation commits
 
    # Run comprehensive checks
-   cd $(git rev-parse --show-toplevel) && make check test
+   bin/rails test  # or: bundle exec rspec
+   bundle exec rubocop
    ```
 
 ## Validation Process
@@ -92,9 +93,9 @@ Create comprehensive validation summary:
 ⚠️ Phase 3: [Name] - Partially implemented (see issues)
 
 ### Automated Verification Results
-✓ Build passes: `make build`
-✓ Tests pass: `make test`
-✗ Linting issues: `make lint` (3 warnings)
+✓ Tests pass: `bin/rails test` or `bundle exec rspec`
+✓ Linting passes: `bundle exec rubocop`
+✗ Linting issues: `bundle exec rubocop` (3 warnings)
 
 ### Code Review Findings
 
