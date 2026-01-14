@@ -48,17 +48,18 @@ First, think deeply about the most effective search patterns for the requested f
 2. Optionally, use glob for file patterns
 3. LS and Glob your way to victory as well!
 
-### Refine by Language/Framework
-- **JavaScript/TypeScript**: Look in src/, lib/, components/, pages/, api/
-- **Python**: Look in src/, lib/, pkg/, module names matching feature
-- **Go**: Look in pkg/, internal/, cmd/
+### Refine by Framework
+- **Ruby on Rails**: Look in app/models/, app/controllers/, app/services/, app/views/, app/helpers/, lib/
+- **Tests**: Look in test/ (Minitest) or spec/ (RSpec)
+- **Configuration**: Look in config/, db/migrate/
 - **General**: Check for feature-specific directories - I believe in you, you are a smart cookie :)
 
 ### Common Patterns to Find
-- `*service*`, `*handler*`, `*controller*` - Business logic
-- `*test*`, `*spec*` - Test files
-- `*.config.*`, `*rc*` - Configuration
-- `*.d.ts`, `*.types.*` - Type definitions
+- `*_controller.rb` - Controller logic
+- `*_service.rb`, `*_handler.rb` - Business logic
+- `*_test.rb`, `*_spec.rb` - Test files
+- `*.yml`, `*.rb` in config/ - Configuration
+- `*_job.rb` - Background jobs
 - `README*`, `*.md` in feature dirs - Documentation
 
 ## Output Format
@@ -69,28 +70,28 @@ Structure your findings like this:
 ## File Locations for [Feature/Topic]
 
 ### Implementation Files
-- `src/services/feature.js` - Main service logic
-- `src/handlers/feature-handler.js` - Request handling
-- `src/models/feature.js` - Data models
+- `app/services/feature_service.rb` - Main service logic
+- `app/controllers/features_controller.rb` - Request handling
+- `app/models/feature.rb` - Data model
 
 ### Test Files
-- `src/services/__tests__/feature.test.js` - Service tests
-- `e2e/feature.spec.js` - End-to-end tests
+- `spec/services/feature_service_spec.rb` - Service specs
+- `spec/system/features_spec.rb` - System/integration specs
 
 ### Configuration
-- `config/feature.json` - Feature-specific config
-- `.featurerc` - Runtime configuration
+- `config/initializers/feature.rb` - Feature-specific config
+- `config/feature.yml` - Feature configuration
 
-### Type Definitions
-- `types/feature.d.ts` - TypeScript definitions
+### Database
+- `db/migrate/20240115_create_features.rb` - Migration
 
 ### Related Directories
-- `src/services/feature/` - Contains 5 related files
+- `app/services/features/` - Contains 5 related files
 - `docs/feature/` - Feature documentation
 
 ### Entry Points
-- `src/index.js` - Imports feature module at line 23
-- `api/routes.js` - Registers feature routes
+- `config/routes.rb` - Feature routes at line 23
+- `app/controllers/application_controller.rb` - Base controller
 ```
 
 ## Important Guidelines
@@ -100,7 +101,7 @@ Structure your findings like this:
 - **Group logically** - Make it easy to understand code organization
 - **Include counts** - "Contains X files" for directories
 - **Note naming patterns** - Help user understand conventions
-- **Check multiple extensions** - .js/.ts, .py, .go, etc.
+- **Check multiple extensions** - .rb, .erb, .yml, .rake, etc.
 
 ## What NOT to Do
 

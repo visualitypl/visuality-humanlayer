@@ -63,71 +63,64 @@ Structure your findings like this:
 ## Pattern Examples: [Pattern Type]
 
 ### Pattern 1: [Descriptive Name]
-**Found in**: `src/api/users.js:45-67`
+**Found in**: `app/controllers/users_controller.rb:45-67`
 **Used for**: User listing with pagination
 
-```javascript
-// Pagination implementation example
-router.get('/users', async (req, res) => {
-  const { page = 1, limit = 20 } = req.query;
-  const offset = (page - 1) * limit;
+```ruby
+# Pagination implementation example using Pagy
+class UsersController < ApplicationController
+  include Pagy::Backend
 
-  const users = await db.users.findMany({
-    skip: offset,
-    take: limit,
-    orderBy: { createdAt: 'desc' }
-  });
+  def index
+    @pagy, @users = pagy(User.order(created_at: :desc), items: 20)
 
-  const total = await db.users.count();
-
-  res.json({
-    data: users,
-    pagination: {
-      page: Number(page),
-      limit: Number(limit),
-      total,
-      pages: Math.ceil(total / limit)
+    render json: {
+      data: @users,
+      pagination: {
+        page: @pagy.page,
+        limit: @pagy.items,
+        total: @pagy.count,
+        pages: @pagy.pages
+      }
     }
-  });
-});
+  end
+end
 ```
 
 **Key aspects**:
-- Uses query parameters for page/limit
-- Calculates offset from page number
+- Uses Pagy gem for pagination
+- Query parameters handled automatically
 - Returns pagination metadata
-- Handles defaults
+- Handles defaults via Pagy configuration
 
 ### Pattern 2: [Alternative Approach]
-**Found in**: `src/api/products.js:89-120`
+**Found in**: `app/controllers/products_controller.rb:89-120`
 **Used for**: Product listing with cursor-based pagination
 
-```javascript
-// Cursor-based pagination example
-router.get('/products', async (req, res) => {
-  const { cursor, limit = 20 } = req.query;
+```ruby
+# Cursor-based pagination example
+class ProductsController < ApplicationController
+  def index
+    limit = (params[:limit] || 20).to_i
 
-  const query = {
-    take: limit + 1, // Fetch one extra to check if more exist
-    orderBy: { id: 'asc' }
-  };
+    products = if params[:cursor].present?
+      Product.where('id > ?', params[:cursor])
+    else
+      Product.all
+    end
 
-  if (cursor) {
-    query.cursor = { id: cursor };
-    query.skip = 1; // Skip the cursor itself
-  }
+    products = products.order(:id).limit(limit + 1).to_a
+    has_more = products.length > limit
 
-  const products = await db.products.findMany(query);
-  const hasMore = products.length > limit;
+    products.pop if has_more # Remove the extra item
 
-  if (hasMore) products.pop(); // Remove the extra item
-
-  res.json({
-    data: products,
-    cursor: products[products.length - 1]?.id,
-    hasMore
-  });
-});
+    render json: {
+      data: products,
+      cursor: products.last&.id,
+      has_more: has_more
+    }
+  end
+end
 ```
 
 **Key aspects**:
@@ -136,24 +129,26 @@ router.get('/products', async (req, res) => {
 - Stable pagination (no skipped items)
 
 ### Testing Patterns
-**Found in**: `tests/api/pagination.test.js:15-45`
+**Found in**: `spec/requests/users_spec.rb:15-45`
 
-```javascript
-describe('Pagination', () => {
-  it('should paginate results', async () => {
-    // Create test data
-    await createUsers(50);
+```ruby
+RSpec.describe 'Users API', type: :request do
+  describe 'GET /users' do
+    it 'paginates results' do
+      # Create test data
+      create_list(:user, 50)
 
-    // Test first page
-    const page1 = await request(app)
-      .get('/users?page=1&limit=20')
-      .expect(200);
+      # Test first page
+      get '/users', params: { page: 1, limit: 20 }
 
-    expect(page1.body.data).toHaveLength(20);
-    expect(page1.body.pagination.total).toBe(50);
-    expect(page1.body.pagination.pages).toBe(3);
-  });
-});
+      expect(response).to have_http_status(:ok)
+      json = JSON.parse(response.body)
+      expect(json['data'].length).to eq(20)
+      expect(json['pagination']['total']).to eq(50)
+      expect(json['pagination']['pages']).to eq(3)
+    end
+  end
+end
 ```
 
 ### Pattern Usage in Codebase
@@ -163,8 +158,8 @@ describe('Pagination', () => {
 - Both include error handling in the actual implementations
 
 ### Related Utilities
-- `src/utils/pagination.js:12` - Shared pagination helpers
-- `src/middleware/validate.js:34` - Query parameter validation
+- `app/controllers/concerns/paginatable.rb:12` - Shared pagination helpers
+- `app/controllers/concerns/param_validation.rb:34` - Query parameter validation
 ```
 
 ## Pattern Categories to Search
@@ -185,10 +180,10 @@ describe('Pagination', () => {
 
 ### Component Patterns
 - File organization
-- State management
-- Event handling
-- Lifecycle methods
-- Hooks usage
+- Service objects
+- Callbacks and hooks
+- Concerns and modules
+- ActiveRecord patterns
 
 ### Testing Patterns
 - Unit test structure
