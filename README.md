@@ -17,6 +17,17 @@ Built on Claude Code. Open source. Scale from your laptop to your entire team.
 [![GitHub Repo stars](https://img.shields.io/github/stars/humanlayer/humanlayer)](https://github.com/humanlayer/humanlayer)
 [![License: Apache-2](https://img.shields.io/badge/License-Apache-green.svg)](https://opensource.org/licenses/Apache-2)
 
+</div>
+
+---
+
+> **Fork Notice**: This is a modified fork of [HumanLayer](https://github.com/humanlayer/humanlayer).
+> Commands and agents have been adjusted for use with **Ruby** and **Ruby on Rails** projects.
+
+---
+
+<div align="center">
+
 <h3>
 
 [Join Waitlist](https://humanlayer.dev/code) | [Discord](https://humanlayer.dev/discord)
