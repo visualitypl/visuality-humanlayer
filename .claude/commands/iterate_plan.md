@@ -78,8 +78,10 @@ If the user's feedback requires understanding new code patterns or validating as
    - **thoughts-analyzer** - To extract insights from documents
 
    **Be EXTREMELY specific about directories**:
-   - If the change involves "WUI", specify `humanlayer-wui/` directory
-   - If it involves "daemon", specify `hld/` directory
+   - If the change involves "models", specify `app/models/` directory
+   - If it involves "controllers", specify `app/controllers/` directory
+   - If it involves "services", specify `app/services/` directory
+   - If it involves "tests", specify `test/` (minitest) or `spec/` (rspec) directory
    - Include full path context in prompts
 
 3. **Read any new files identified by research**:
@@ -195,10 +197,9 @@ Get user confirmation before proceeding.
 When updating success criteria, always maintain the two-category structure:
 
 1. **Automated Verification** (can be run by execution agents):
-   - Commands that can be run: `make test`, `npm run lint`, etc.
-   - Prefer `make` commands: `make -C humanlayer-wui check` instead of `cd humanlayer-wui && bun run fmt`
+   - Commands that can be run: `bin/rails test`, `bundle exec rspec`, `bundle exec rubocop`, etc.
    - Specific files that should exist
-   - Code compilation/type checking
+   - Automated test suites
 
 2. **Manual Verification** (requires human testing):
    - UI/UX functionality

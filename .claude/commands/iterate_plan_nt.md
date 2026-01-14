@@ -185,9 +185,9 @@ Get user confirmation before proceeding.
 When updating success criteria, always maintain the two-category structure:
 
 1. **Automated Verification** (can be run by execution agents):
-   - Commands that can be run: `make test`, `npm run lint`, etc.
+   - Commands that can be run: `bin/rails test`, `bundle exec rspec`, `bundle exec rubocop`, etc.
    - Specific files that should exist
-   - Code compilation/type checking
+   - Automated test suites
 
 2. **Manual Verification** (requires human testing):
    - UI/UX functionality

@@ -224,11 +224,10 @@ After structure approval:
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] Migration applies cleanly: `make migrate`
-- [ ] Unit tests pass: `make test-component`
-- [ ] Type checking passes: `npm run typecheck`
-- [ ] Linting passes: `make lint`
-- [ ] Integration tests pass: `make test-integration`
+- [ ] Migration applies cleanly: `bin/rails db:migrate`
+- [ ] Unit tests pass: `bin/rails test` or `bundle exec rspec`
+- [ ] Linting passes: `bundle exec rubocop`
+- [ ] Integration tests pass: `bin/rails test:system` or `bundle exec rspec spec/system`
 
 #### Manual Verification:
 - [ ] Feature works as expected when tested via UI
@@ -343,9 +342,8 @@ After structure approval:
 **Always separate success criteria into two categories:**
 
 1. **Automated Verification** (can be run by execution agents):
-   - Commands that can be run: `make test`, `npm run lint`, etc.
+   - Commands that can be run: `bin/rails test`, `bundle exec rspec`, `bundle exec rubocop`, etc.
    - Specific files that should exist
-   - Code compilation/type checking
    - Automated test suites
 
 2. **Manual Verification** (requires human testing):
@@ -359,10 +357,10 @@ After structure approval:
 ### Success Criteria:
 
 #### Automated Verification:
-- [ ] Database migration runs successfully: `make migrate`
-- [ ] All unit tests pass: `go test ./...`
-- [ ] No linting errors: `golangci-lint run`
-- [ ] API endpoint returns 200: `curl localhost:8080/api/new-endpoint`
+- [ ] Database migration runs successfully: `bin/rails db:migrate`
+- [ ] All unit tests pass: `bin/rails test` or `bundle exec rspec`
+- [ ] No linting errors: `bundle exec rubocop`
+- [ ] API endpoint returns 200: `curl localhost:3000/api/new-endpoint`
 
 #### Manual Verification:
 - [ ] New feature appears correctly in the UI
@@ -374,24 +372,25 @@ After structure approval:
 ## Common Patterns
 
 ### For Database Changes:
-- Start with schema/migration
-- Add store methods
-- Update business logic
-- Expose via API
-- Update clients
+- Start with migration (`bin/rails generate migration`)
+- Add model validations and associations
+- Update service objects or concerns if needed
+- Expose via controller endpoints
+- Update views or serializers
 
 ### For New Features:
 - Research existing patterns first
-- Start with data model
-- Build backend logic
-- Add API endpoints
-- Implement UI last
+- Start with data model (migration + model)
+- Build service objects or controller logic
+- Add routes and controller actions
+- Implement views/templates last
+- Add tests (minitest or rspec)
 
 ### For Refactoring:
 - Document current behavior
 - Plan incremental changes
 - Maintain backwards compatibility
-- Include migration strategy
+- Include data migration strategy if needed
 
 ## Sub-task Spawning Best Practices
 
@@ -415,13 +414,13 @@ When spawning research sub-tasks:
    - Don't accept results that seem incorrect
 
 Example of spawning multiple tasks:
-```python
+```ruby
 # Spawn these tasks concurrently:
 tasks = [
-    Task("Research database schema", db_research_prompt),
-    Task("Find API patterns", api_research_prompt),
-    Task("Investigate UI components", ui_research_prompt),
-    Task("Check test patterns", test_research_prompt)
+  Task.new("Research database schema and migrations", db_research_prompt),
+  Task.new("Find controller and routing patterns", api_research_prompt),
+  Task.new("Investigate view templates and helpers", ui_research_prompt),
+  Task.new("Check test patterns (minitest/rspec)", test_research_prompt)
 ]
 ```
 
@@ -431,12 +430,12 @@ tasks = [
 User: /implementation_plan
 Assistant: I'll help you create a detailed implementation plan...
 
-User: We need to add parent-child tracking for Claude sub-tasks. See thoughts/allison/tickets/eng_1478.md
+User: We need to add user role management to our Rails app. See thoughts/allison/tickets/eng_1478.md
 Assistant: Let me read that ticket file completely first...
 
 [Reads file fully]
 
-Based on the ticket, I understand we need to track parent-child relationships for Claude sub-task events in the daemon. Before I start planning, I have some questions...
+Based on the ticket, I understand we need to implement role-based access control with User and Role models in our Rails application. Before I start planning, I have some questions...
 
 [Interactive process continues...]
 ```
