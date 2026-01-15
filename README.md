@@ -21,8 +21,43 @@ Built on Claude Code. Open source. Scale from your laptop to your entire team.
 
 ---
 
-> **Fork Notice**: This is a modified fork of [HumanLayer](https://github.com/humanlayer/humanlayer).
-> Commands and agents have been adjusted for use with **Ruby** and **Ruby on Rails** projects.
+> **Fork Notice**: This is a heavily modified fork of [HumanLayer](https://github.com/humanlayer/humanlayer).
+>
+> ### What Was Removed
+>
+> The vast majority of the original repository has been removed, including:
+>
+> - **CodeLayer Desktop Application** (`humanlayer-wui/`) - The entire Tauri-based desktop GUI
+> - **HumanLayer Daemon** (`hld/`) - The Go-based daemon service and all its components
+> - **CLI Tool** (`hlyr/`) - The HumanLayer CLI package
+> - **React Application** (`apps/react/`) - The React-based web interface
+> - **Daemon Server** (`apps/daemon/`) - The TypeScript daemon server
+> - **SDK and Contracts** (`packages/`, `hld/sdk/`) - TypeScript SDK, contracts, and database packages
+> - **Documentation Site** (`docs/`) - The Mintlify documentation
+> - **Go Client Library** (`claudecode-go/`) - The Go client for Claude Code integration
+> - **Infrastructure Scripts** (`hack/`, `scripts/`) - Various development and deployment scripts
+> - **Build Configuration** - Turbo monorepo config, Docker setup, and related tooling
+>
+> ### What Was Kept
+>
+> This fork retains only the **Claude Code commands and agents**:
+>
+> - **`.claude/commands/`** - Custom slash commands for Claude Code workflows (planning, commits, PR descriptions, handoffs, etc.)
+> - **`.claude/agents/`** - Custom agent definitions (codebase analyzers, pattern finders, research agents, etc.)
+> - **`.claude/settings.json`** - Claude Code settings and configuration
+>
+> ### Modifications Made
+>
+> The preserved commands and agents have been modified to:
+>
+> - Remove references to HumanLayer-specific services and infrastructure
+> - Remove dependencies on removed directories (`hld/`, `humanlayer-wui/`, `hlyr/`, etc.)
+> - Update agent prompts to remove HumanLayer-specific context
+> - Adapt examples and workflows for **Ruby** and **Ruby on Rails** projects
+> - Function as standalone Claude Code enhancements without the full HumanLayer stack
+>
+> This fork is intended for teams who want to use the battle-tested Claude Code commands
+> and agent configurations without the full HumanLayer application infrastructure.
 
 ---
 
