@@ -70,14 +70,6 @@ When referencing thoughts documents, always provide GitHub links using the `link
   - Low (4): Nice-to-haves, minor improvements
 - **Links**: Use the `links` parameter to attach URLs (not just markdown links in description)
 
-### Automatic Label Assignment
-Automatically apply labels based on the ticket content:
-- **hld**: For tickets about the `hld/` directory (the daemon)
-- **wui**: For tickets about `humanlayer-wui/`
-- **meta**: For tickets about `hlyr` commands, thoughts tool, or `thoughts/` directory
-
-Note: meta is mutually exclusive with hld/wui. Tickets can have both hld and wui, but not meta with either.
-
 ## Action-Specific Instructions
 
 ### 1. Creating Tickets from Thoughts
@@ -229,7 +221,7 @@ When user wants to add a comment to a ticket:
    so exponential backoff alone wasn't sufficient - added request queuing.
 
    Files updated:
-   - `hld/webhooks/handler.go` ([GitHub](link))
+   - `app/models/user.rb` ([GitHub](link))
    - `thoughts/shared/rate_limit_analysis.md` ([GitHub](link))
    ```
 
